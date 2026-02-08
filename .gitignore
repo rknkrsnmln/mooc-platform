@@ -1,0 +1,26 @@
+# Binaries
+backend/main
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Dependency folders
+backend/vendor/
+
+# Docker & Database Data (Crucial: keeps your local DB private)
+database/
+mooc-data/
+postgres-data/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env

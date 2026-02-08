@@ -1,0 +1,47 @@
+version: "3.8"
+
+services:
+  # The Database
+  mooc_db:
+    container_name: "mooc_postgres"
+    image: postgres:12.4-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: "mooc_marketplace"
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "moocpassword123"
+    volumes:
+      - ./database/mooc-data:/var/lib/postgresql/data
+      - ./init_db:/docker-entrypoint-initdb.d
+
+  # The Backend
+  mooc_api:
+    container_name: "mooc_api_app"
+    build:
+      context: ./backend      # Looks for the Dockerfile in the backend folder
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: mooc_db        # Matches the service name above
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: moocpassword123
+      DB_NAME: mooc_marketplace
+    depends_on:
+      - mooc_db               # Ensures DB starts before the App
+    restart: always
+
+  # Database Management UI
+  pgadmin:
+    container_name: "mooc_pgadmin"
+    image: dpage/pgadmin4
+    ports:
+      - "5050:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@mooc.com"
+      PGADMIN_DEFAULT_PASSWORD: "admin"
+    depends_on:
+      - mooc_db

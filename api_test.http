@@ -1,0 +1,48 @@
+### Variables
+@baseUrl = http://localhost:8080/api/v1
+
+### 1. Register a New User (Student)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Rkn Krsnmln",
+  "occupation": "Software Engineer",
+  "email": "rkn@example.com",
+  "password": "securepassword123"
+}
+
+### 2. Register a New User (Instructor)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "occupation": "Go Instructor",
+  "email": "john@mooc.com",
+  "password": "password123"
+}
+
+### 3. Test Validation Error (Missing Email)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "name": "Error User",
+  "password": "password123"
+}
+
+### Create a Class (Assuming User ID 1 exists)
+POST {{baseUrl}}/classes
+Content-Type: application/json
+
+{
+  "name": "Advanced Go Mastery 2026",
+  "short_description": "Master GORM and Gin in 10 days.",
+  "description": "Full course on clean architecture and docker.",
+  "price": 500000,
+  "user_id": 1
+}
+
+### Get All Classes
+GET {{baseUrl}}/classes
